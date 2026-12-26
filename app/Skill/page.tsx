@@ -1,6 +1,8 @@
 import Skill from "@/components/Skill";
-export default function SkillPage(){
+import { getSkills } from "@/lib/skill";
+export default async function SkillPage(){
+    const mySkills= await getSkills();
     return(
-        <Skill />
+        <Skill  skills={mySkills}/>
     )
 }

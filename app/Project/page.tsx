@@ -1,6 +1,8 @@
 import Project from "@/components/Project";
-export default function ProjectPage(){
+import { getProjects } from "@/lib/project";
+export default async function ProjectPage(){
+    const myprojects=await getProjects();
     return (
-        <Project />
+        <Project  projects={myprojects}/>
     )
 }

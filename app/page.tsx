@@ -1,20 +1,21 @@
 import About from '@/components/About';
-import Skill from '@/components/Skill';
-import Project from '@/components/Project';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Hero from '@/components/Hero';
 import Nav from '@/components/Nav';
+import PortfolioData from '@/components/PortfolioData';
+import { Suspense } from 'react';
 
-
-export default function Home() {
+export default  async function Home() {
+  
     return (
         <main className="relative">
           <Nav />
             <Hero />
             <About />
-            <Skill />
-            <Project />
+            <Suspense fallback={<p>.... is Loading</p>}>
+           <PortfolioData />
+            </Suspense>
             <Contact />
             <Footer />
         </main>

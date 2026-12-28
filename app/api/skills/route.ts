@@ -33,7 +33,7 @@ export async function POST(request:Request){
     
     }
    if (
-    !Array.isArray(body.technologies) ||
+    !Array.isArray(body.technologies)||body.technologies.length === 0 ||
     !body.technologies.every(
         (tech: unknown) =>
             typeof tech === "string" && tech.trim() !== ""
@@ -84,4 +84,27 @@ const skill ={
     )
 }
 
+}
+
+export async function GET(){
+    try{
+        const client = await clientPromise;
+        const db = client.db("portfolio");
+        const collection= db.collection("skills");
+        const skills = await collection.find({}).toArray();
+        return NextResponse.json(
+            {
+                success :true,
+                data:skills
+            }
+        );
+    }catch(error){
+        console.error("couldnt retrive Skills", error);
+    return NextResponse.json(
+        {sucess: false,
+        message:"Couldnt retrieve skills"
+        },
+        {status:500}
+    )
+    }
 }
